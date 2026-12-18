@@ -131,7 +131,7 @@ GLOBAL_CONFIG: Dict[str, Any] = {
         "archs": {
             "x86_64": {
                 "rust_target": "x86_64-apple-darwin",
-                "deployment_assert": ("LC_VERSION_MIN_MACOSX", "version", "14.0"),
+                "deployment_assert": ("LC_BUILD_VERSION", "minos", "14.0"),
                 "env": {
                     "MACOSX_DEPLOYMENT_TARGET": (["14.0"], "set"),
                 },
@@ -154,7 +154,7 @@ GLOBAL_CONFIG: Dict[str, Any] = {
         "archs": {
             "aarch64": {
                 "rust_target": "aarch64-apple-ios",
-                "deployment_assert": ("LC_VERSION_MIN_IPHONEOS", "version", "15.0"),
+                "deployment_assert": ("LC_BUILD_VERSION", "minos", "15.0"),
                 "env": {
                     "IPHONEOS_DEPLOYMENT_TARGET": (["15.0"], "set"),
                 },
@@ -181,7 +181,7 @@ GLOBAL_CONFIG: Dict[str, Any] = {
             },
             "x86_64": {
                 "rust_target": "x86_64-apple-ios",
-                "deployment_assert": ("LC_VERSION_MIN_IPHONEOS", "version", "15.0"),
+                "deployment_assert": ("LC_BUILD_VERSION", "minos", "15.0"),
                 "env": {
                     "IPHONEOS_DEPLOYMENT_TARGET": (["15.0"], "set"),
                 },
@@ -198,7 +198,7 @@ GLOBAL_CONFIG: Dict[str, Any] = {
         "archs": {
             "aarch64": {
                 "rust_target": "aarch64-apple-tvos",
-                "deployment_assert": ("LC_VERSION_MIN_TVOS", "version", "17.0"),
+                "deployment_assert": ("LC_BUILD_VERSION", "minos", "17.0"),
                 "env": {
                     "TVOS_DEPLOYMENT_TARGET": (["17.0"], "set"),
                 },
@@ -222,7 +222,7 @@ GLOBAL_CONFIG: Dict[str, Any] = {
             },
             "x86_64": {
                 "rust_target": "x86_64-apple-tvos",
-                "deployment_assert": ("LC_VERSION_MIN_TVOS", "version", "17.0"),
+                "deployment_assert": ("LC_BUILD_VERSION", "minos", "17.0"),
                 "env": {
                     "TVOS_DEPLOYMENT_TARGET": (["17.0"], "set"),
                 },

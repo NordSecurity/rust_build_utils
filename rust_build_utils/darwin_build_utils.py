@@ -74,7 +74,7 @@ def _assert_load_commands(
         found_minos_version
     ), f"minimum version load command not found ({load_command}, {version_key})"
 
-    # For simulator builds, we want to fetch the max version of the load command in static libraries
+    # For static libraries, we want to fetch the max version of the load command
     if fetch_max_version:
         assert max_version >= float(
             minimum_os
@@ -98,19 +98,24 @@ def assert_version(
                 "deployment_assert"
             ]
 
+            is_static = binary.endswith(".a")
+
             # ios-sim build has a different deployment assert for static libraries
             if isinstance(deployment_assert, dict):
-                _assert_load_commands(
-                    load_commands,
-                    (
-                        deployment_assert["static"]
-                        if binary.endswith(".a")
-                        else deployment_assert["all"]
-                    ),
-                    fetch_max_version=True,
+                deployment_assert = (
+                    deployment_assert["static"]
+                    if is_static
+                    else deployment_assert["all"]
                 )
+                fetch_max_version = True
             else:
-                _assert_load_commands(load_commands, deployment_assert)
+                # Static libraries also bundle prebuilt Rust std objects (e.g. compiler_builtins),
+                # which keep the target's default minos regardless of *_DEPLOYMENT_TARGET
+                fetch_max_version = is_static
+
+            _assert_load_commands(
+                load_commands, deployment_assert, fetch_max_version=fetch_max_version
+            )
 
 
 def lipo(
