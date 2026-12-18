@@ -1,5 +1,8 @@
 # Release notes
 
+## 9.1.0
+- AAR template can be published to Nexus with `gradle publishAarPublicationToNexusRepository`, using the `NEXUS_PUSH_REGISTRY`, `NEXUS_MAVEN_REPOSITORY_NAME`, `NEXUS_USER` and `NEXUS_PASSWORD` variables
+
 ## 9.0.0
 - **Breaking** Rust version moved from image name to image tag: `build-linux-rust1.99.1:vX.Y.Z` is now `build-linux-rust:1.99.1-vX.Y.Z`
 - Builder images are released with the same version as rust_build_utils, see "Versioning" in README.md
