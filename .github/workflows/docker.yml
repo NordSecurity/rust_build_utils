@@ -109,4 +109,4 @@ jobs:
         VERSION: ${{ needs.version.outputs.version }}
       run: |
         awk -v h="## ${VERSION#v}" '$0 == h {f=1; next} /^## / {f=0} f' CHANGELOG.md > notes.md
-        gh release create "$VERSION" --target "$GITHUB_SHA" --notes-file notes.md
+        gh release create "$VERSION" --target "$GITHUB_SHA" --title "$VERSION" --notes-file notes.md
