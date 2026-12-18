@@ -1,7 +1,10 @@
 # Release notes
 
+## 9.1.2
+- Fixing v9.1.1 for pushing wrong git SHA.
+
 ## 9.1.1
-- Bumping minimal Apple versions (macos: 14.0, ios: 15.0, tvos: 17.0)
+- Bumping minimal Apple versions (macos: 14.0, ios: 15.0, tvos: 17.0).
 
 ## 9.1.0
 - AAR template can be published to Nexus with `gradle publishAarPublicationToNexusRepository`, using the `NEXUS_PUSH_REGISTRY`, `NEXUS_MAVEN_REPOSITORY_NAME`, `NEXUS_USER` and `NEXUS_PASSWORD` variables
