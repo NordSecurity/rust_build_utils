@@ -1,0 +1,31 @@
+apply plugin: 'maven-publish'
+
+def requiredVars = ['NEXUS_PUSH_REGISTRY', 'NEXUS_MAVEN_REPOSITORY_NAME', 'NEXUS_USER', 'NEXUS_PASSWORD']
+def registry = System.getenv('NEXUS_PUSH_REGISTRY') ?: 'https://nexus.invalid'
+if (!registry.contains('://')) {
+    registry = 'https://' + registry
+}
+
+publishing {
+    repositories {
+        maven {
+            name = 'nexus'
+            url = uri(registry + '/repository/' + System.getenv('NEXUS_MAVEN_REPOSITORY_NAME') + '/')
+            credentials {
+                username = System.getenv('NEXUS_USER')
+                password = System.getenv('NEXUS_PASSWORD')
+            }
+        }
+    }
+}
+
+tasks.withType(PublishToMavenRepository).configureEach {
+    doFirst {
+        if (repository.name == 'nexus') {
+            def missing = requiredVars.findAll { !System.getenv(it) }
+            if (missing) {
+                throw new GradleException('Cannot publish to Nexus, missing environment variables: ' + missing.join(', '))
+            }
+        }
+    }
+}

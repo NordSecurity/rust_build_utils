@@ -1,5 +1,8 @@
 # Release notes
 
+## 9.2.0
+- Move Nexus publishing code from the AAR template to `aar_templates/nexus-publish.gradle`
+
 ## 9.1.2
 - Fixing v9.1.1 for pushing wrong git SHA.
 
