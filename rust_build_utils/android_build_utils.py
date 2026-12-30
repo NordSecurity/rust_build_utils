@@ -111,7 +111,10 @@ def _generate_aar(
     gradle_processed = os.path.join(main_dir, "build.gradle")
     print(f"Using gradle template: {gradle_template}")
     _process_template(gradle_template, gradle_processed, gradle_dict)
-
+    shutil.copyfile(
+        os.path.join(script_dir, "..", "aar_templates", "nexus-publish.gradle"),
+        os.path.join(main_dir, "nexus-publish.gradle"),
+    )
     internal_main_dir = os.path.join(main_dir, "src", "main")
     binding_type = binding_path.split("/")[-1]
     binding_src_dir = os.path.join(internal_main_dir, binding_type)
